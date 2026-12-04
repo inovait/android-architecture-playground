@@ -25,7 +25,7 @@ dependencyResolutionManagement {
 
 plugins {
    // We cannot use version catalogs here. So this is the only one place, where we must manually declare a dependency
-   id("io.github.eduardbosch.module.graph.assertion.settings") version "2.10.1"
+   id("io.github.eduardbosch.module.graph.assertion.settings") version "2.11.0"
 }
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
