@@ -47,7 +47,7 @@ workflows:
         - 'enricomi/publish-unit-test-result-action@v2.24.0'
         - 'inovait/actions-common@v20'
         - 'inovait/sarif-to-comment-action@main'
-        - 'madrapps/jacoco-report@v1.7.2'
+        - 'madrapps/jacoco-report@v1.8.0'
     '.github/workflows/verify-lockfile.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/verifyPr.yaml':
@@ -174,9 +174,9 @@ dependencies:
         commit: 'sha1-9dcbecdc82ea4ead3a3efe4042b66731e66d46d5'
         owner_id: 25609849
         repo_id: 746515102
-    'madrapps/jacoco-report@v1.7.2':
-        ref: 'v1.7.2'
-        commit: 'sha1-50d3aff4548aa991e6753342d9ba291084e63848'
+    'madrapps/jacoco-report@v1.8.0':
+        ref: 'v1.8.0'
+        commit: 'sha1-e51ce1f46f7f8b5331593f935e59cbaf44b84920'
         owner_id: 19345548
         repo_id: 336253473
     'sett-and-hive/sarif-to-comment-action@7e69cd5f511daf8e8804487150df819f8380018e':
