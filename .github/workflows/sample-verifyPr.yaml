@@ -86,7 +86,7 @@ jobs:
           min-coverage-overall: 50
           min-coverage-changed-files: 30
       - name: Publish Test Results
-        uses: EnricoMi/publish-unit-test-result-action/linux@v2.24.0
+        uses: EnricoMi/publish-unit-test-result-action/linux@v2.26.0
         if: always()
         with:
           comment_mode: failures

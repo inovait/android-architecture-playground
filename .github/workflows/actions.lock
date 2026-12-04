@@ -13,12 +13,12 @@ workflows:
         - 'actions/upload-artifact@v7.0.2'
         - 'android-actions/setup-android@v4.0.4'
         - 'burrunan/gradle-cache-action@v3.0.3'
-        - 'enricomi/publish-unit-test-result-action@v2.24.0'
+        - 'enricomi/publish-unit-test-result-action@v2.26.0'
         - 'google-github-actions/setup-gcloud@v3.0.1'
     '.github/workflows/pull-request-post.yaml':
         - 'actions/checkout@v7.0.1'
         - 'dawidd6/action-download-artifact@980d668e73c8252f062c5b3356914db466ba5d8e'
-        - 'enricomi/publish-unit-test-result-action@v2.23.0'
+        - 'enricomi/publish-unit-test-result-action@v2.26.0'
         - 'google-github-actions/setup-gcloud@v3.0.1'
         - 'sett-and-hive/sarif-to-comment-action@7e69cd5f511daf8e8804487150df819f8380018e'
     '.github/workflows/sample-changePr.yaml':
@@ -35,7 +35,7 @@ workflows:
     '.github/workflows/sample-develop.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.2'
-        - 'enricomi/publish-unit-test-result-action@v2.24.0'
+        - 'enricomi/publish-unit-test-result-action@v2.26.0'
         - 'inovait/actions-common@v20'
     '.github/workflows/sample-onPrOpen.yaml':
         - 'actions/checkout@v7.0.1'
@@ -44,7 +44,7 @@ workflows:
     '.github/workflows/sample-verifyPr.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.2'
-        - 'enricomi/publish-unit-test-result-action@v2.24.0'
+        - 'enricomi/publish-unit-test-result-action@v2.26.0'
         - 'inovait/actions-common@v20'
         - 'inovait/sarif-to-comment-action@main'
         - 'madrapps/jacoco-report@v1.8.0'
@@ -62,14 +62,9 @@ dependencies:
         commit: 'sha1-9e6c4fb3d5e898f505be7a1fb6e7b0a278f6665b'
         owner_id: 56633079
         repo_id: 261130368
-    'actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae':
-        ref: 'v5.0.5'
-        commit: 'sha1-27d5ce7f107fe9357f9df03efb73ab90386fccae'
-        owner_id: 44036562
-        repo_id: 215566462
-    'actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306':
-        ref: 'v5.0.3'
-        commit: 'sha1-cdf6c1fa76f9f475f3d7449005a359c84ca0f306'
+    'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9':
+        ref: 'v6.1.0'
+        commit: 'sha1-55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
         owner_id: 44036562
         repo_id: 215566462
     'actions/checkout@v7.0.1':
@@ -117,20 +112,13 @@ dependencies:
         commit: 'sha1-980d668e73c8252f062c5b3356914db466ba5d8e'
         owner_id: 9713907
         repo_id: 239218448
-    'enricomi/publish-unit-test-result-action@v2.23.0':
-        ref: 'v2.23.0'
-        commit: 'sha1-c950f6fb443cb5af20a377fd0dfaa78838901040'
+    'enricomi/publish-unit-test-result-action@v2.26.0':
+        ref: 'v2.26.0'
+        commit: 'sha1-da5b7be67623cd59bbbd1a0ce4f022050a55605f'
         owner_id: 44700269
         repo_id: 290227969
         uses:
-            - 'actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306'
-    'enricomi/publish-unit-test-result-action@v2.24.0':
-        ref: 'v2.24.0'
-        commit: 'sha1-d0a4676d0e0b938bc201470d88276b7c74c712b3'
-        owner_id: 44700269
-        repo_id: 290227969
-        uses:
-            - 'actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae'
+            - 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
     'google-github-actions/setup-gcloud@v3.0.1':
         ref: 'v3.0.1'
         commit: 'sha1-aa5489c8933f4cc7a4f7d45035b3b1440c9c10db'
