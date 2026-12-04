@@ -21,7 +21,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Get jira tickets
-        uses: inovait/actions-common/jira-get-tickets-from-commits@v15
+        uses: inovait/actions-common/jira-get-tickets-from-commits@v20
         id: jira-tickets
         with:
           from: ${{ github.event.pull_request.base.sha }}
