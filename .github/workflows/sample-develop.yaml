@@ -43,7 +43,7 @@ jobs:
           fetch-depth: 0
           lfs: true
 
-      - uses: inovait/actions-common/android-setup@v15
+      - uses: inovait/actions-common/android-setup@v20
         with:
           java-version: 21
 
@@ -66,7 +66,7 @@ jobs:
       - name: Run Unit Tests
         run: "./gradlew test -x :app-screenshot-tests:testDebugUnitTest --continue$GLOBAL_FLAGS"
       - name: Run Android Emulator tests
-        uses: inovait/actions-common/android-run-with-emulator@v15
+        uses: inovait/actions-common/android-run-with-emulator@v20
         with:
           command: './gradlew -PtestAppWithProguard -PtestAppWithProguard connectedDebugAndroidTest --continue$GLOBAL_FLAGS'
       # This generally does not need to be done on develop, only on PRs. But since there is no PRs on this project,
