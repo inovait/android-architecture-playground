@@ -12,34 +12,16 @@ val libs = the<LibrariesForLibs>()
 
 plugins {
    id("allModulesCommons")
+   id("androidBare")
    id("org.gradle.android.cache-fix")
 }
 
-val customConfig = extensions.create<CustomBuildConfiguration>("custom")
-
 commonAndroid {
-   // Use default namespace for no resources, modules that use resources must override this
-   // Add a unique suffix to every module to stop AGP from complaining about "is used in multiple modules"
-   // Workaround for the https://issuetracker.google.com/issues/332947919
-   val uniqueNamespaceSuffix = path.removePrefix(":").replace(':', '.').replace("-", "")
-   namespace = "si.inova.androidarchitectureplayground.noresources.$uniqueNamespaceSuffix"
-
-   compileSdk {
-      version = release(37) {
-         minorApiLevel = 2
-      }
-   }
-
    compileOptions.apply {
-      sourceCompatibility = JavaVersion.VERSION_17
-      targetCompatibility = JavaVersion.VERSION_17
-
       isCoreLibraryDesugaringEnabled = true
    }
 
    defaultConfig.apply {
-      minSdk = 24
-
       testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
    }
 
@@ -51,27 +33,6 @@ commonAndroid {
          it.systemProperty("kotest.assertions.collection.print.size", "300")
          it.systemProperty("kotest.assertions.collection.enumerate.size", "300")
       }
-
-      if (pluginManager.hasPlugin("com.android.library")) {
-         targetSdk = 33
-      }
-   }
-
-   packaging.apply {
-      resources.apply {
-         excludes += "/META-INF/*"
-      }
-   }
-
-   buildFeatures.apply {
-      buildConfig = false
-      resValues = false
-      shaders = false
-   }
-
-   val androidResources = androidResources
-   if (androidResources is LibraryAndroidResources) {
-      androidResources.enable = false
    }
 
    compileOptions.apply {
@@ -124,17 +85,5 @@ commonAndroidComponents {
          }
          runDebugDetektTask.dependsOn("detekt${variant.name.replaceFirstChar { it.uppercaseChar() }}")
       }
-   }
-}
-
-// Even empty android test tasks take a while to execute. Disable all of them by default.
-@Suppress("ComplexCondition") // It is just a properly commented list of tasks
-tasks.configureEach {
-   if (!customConfig.enableEmulatorTests.getOrElse(false) &&
-      name.contains("AndroidTest", ignoreCase = true) &&
-      !javaClass.name.startsWith("com.autonomousapps") && // https://github.com/autonomousapps/dependency-analysis-gradle-plugin/issues/945
-      !name.contains("Lint", ignoreCase = true) // Android lint does not like disabling their tasks
-   ) {
-      enabled = false
    }
 }
