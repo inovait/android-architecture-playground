@@ -15,7 +15,7 @@
   "schedule": [
     "* 17-23 * * 4"
   ],
-  "prHourlyLimit": 5,
+  "prHourlyLimit": 0,
   "updateNotScheduled": true,
   "timezone": "Europe/Ljubljana",
   "packageRules": [
