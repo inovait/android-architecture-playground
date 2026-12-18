@@ -266,7 +266,7 @@ class ListDetailSceneStrategy(
 ) : SceneStrategy<ScreenKey> {
 
    override fun SceneStrategyScope<ScreenKey>.calculateScene(entries: List<NavEntry<ScreenKey>>): Scene<ScreenKey>? {
-      val largeDevice: Boolean = windowSizeClass.widthSizeClass != WindowWidthSizeClass.Companion.Compact
+      val largeDevice: Boolean = windowSizeClass.widthSizeClass != WindowWidthSizeClass.Compact
       if (!largeDevice) {
          return null
       }
